@@ -501,8 +501,9 @@ def create_admin():
         db.session.commit()
         print(" Admin account created (admin@gmail.com / admin123)")
 
+with app.app_context():
+    db.create_all()
+    create_admin()
+
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
-        create_admin()
     app.run(debug=True)
